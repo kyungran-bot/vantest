@@ -1,0 +1,787 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body,
+html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #000;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', sans-serif;
+}
+
+.screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+.screen.active {
+    display: flex;
+}
+
+/* 인트로 화면 스타일 */
+#intro-screen {
+    background-color: transparent;
+    /* 배경 비쳐 보이게 투명 설정 */
+    z-index: 100;
+    /* 최상단 레이어 */
+    cursor: pointer;
+}
+
+.intro-container {
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.883);
+    /* 이미지 70% 비쳐 보이게 조정 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10vw;
+    /* 간격 조금 확대 */
+    animation: fadeInIntro 2.5s ease-out forwards;
+}
+
+.intro-logo {
+    width: 10vw;
+    height: auto;
+    z-index: 2;
+}
+
+.obj-group {
+    height: 90vh;
+    /* 조금 더 넓게 확보 */
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* 가로 중앙 정렬 */
+    mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
+}
+
+.scroll-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* 아이콘 가로 중앙 */
+    gap: 5vh;
+    /* 세로 간격 */
+    animation: scrollVertical 40s linear infinite;
+    /* 훨씬 천천히 움직이게 */
+}
+
+/* 마우스 올리면 일시 정지 (선택 사항) */
+.obj-group:hover .scroll-content {
+    animation-play-state: paused;
+}
+
+.intro-obj {
+    width: 6vw;
+    height: auto;
+    opacity: 0.6;
+}
+
+@keyframes fadeInIntro {
+    from {
+        background-color: rgba(0, 0, 0, 1);
+    }
+
+    to {
+        background-color: rgba(0, 0, 0, 0.3);
+    }
+}
+
+@keyframes scrollVertical {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-50%);
+        /* 전체 높이의 절반(복제된 시작점)까지 이동 */
+    }
+}
+
+img,
+video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* 화면에 꽉 차게 */
+}
+
+#video-screen video {
+    cursor: pointer;
+}
+
+/* 이미지 2 위 아이맥 화면 위치 조정 */
+#typing-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.549);
+    /* 25% 투명 블랙 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+#typing-text {
+    color: #fff;
+    font-size: 3vw;
+    /* 중앙에 어울리게 크기 대폭 확대 */
+    font-family: 'Pretendard', sans-serif;
+    font-weight: bold;
+    white-space: pre;
+    border-right: 2px solid #fff;
+    /* 커서 효과 */
+    animation: blink 0.7s infinite;
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+#video-screen2 video {
+    cursor: pointer;
+}
+
+.imac-overlay {
+    position: absolute;
+    top: 6%;
+    /* 전반적으로 위로 더 올림 */
+    /* 더 위쪽부터 시작 */
+    left: 17%;
+    /* 더 왼쪽에서 시작하여 넓게 */
+    width: 45%;
+    height: 55%;
+    /* 높이를 더 키워 카드 짤림 방지 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: auto;
+    overflow: hidden;
+    background-color: #000;
+}
+
+.imac-contents {
+    display: none;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+}
+
+.imac-contents.active {
+    display: flex;
+}
+
+/* 로그인 화면 전용 */
+#imac-login {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding-left: 5vw;
+    /* 우측으로 이동 */
+}
+
+.login-logo {
+    width: 6vw;
+    /* 로고 크기 조절 */
+    height: auto;
+    margin-bottom: 2vw;
+    /* 폼과의 간격 */
+}
+
+.login-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* 상품 화면 전용 */
+#imac-products {
+    padding: 0.2% 0;
+    /* 상단 여백 줄임 */
+}
+
+.products-header {
+    display: flex;
+    justify-content: center;
+    /* 로고 중앙 정렬 */
+    align-items: center;
+    padding: 0.1% 0;
+    /* 패딩 줄여 위로 올림 */
+    color: #fff;
+    font-weight: bold;
+}
+
+.header-logo-img {
+    height: 3vw;
+    /* 로고 크기 축소 */
+    width: auto;
+    transform: translateX(17%) translateY(-7%);
+    /* 위로 조금 더 올림 */
+}
+
+.products-slider {
+    flex: 1;
+    overflow-x: auto;
+    overflow-y: hidden;
+    display: flex;
+    align-items: center;
+    padding: 1vw 1.5vw;
+    /* 위아래 패딩 조절 */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.products-slider::-webkit-scrollbar {
+    display: none;
+}
+
+.product-list {
+    display: flex;
+    gap: 1.5vw;
+}
+
+.product-card {
+    min-width: 15vw;
+    /* 카드 크기 대폭 확대 */
+    height: 20vw;
+    /* 카드 높이 대폭 확대 */
+    background: #222222;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 10px rgba(255, 255, 255, 0.15);
+}
+
+.product-img-placeholder {
+    width: 100%;
+    height: 70%;
+    background: #000000fd;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.product-icon {
+    width: 40%;
+    /* 로고 크기 축소 (기존 60%) */
+    height: auto;
+    max-height: 80%;
+    object-fit: contain;
+}
+
+.product-info {
+    padding: 0.6vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;
+    background: #1f1f1f;
+}
+
+.product-name {
+    color: #e8e8e8;
+    font-size: 0.7vw;
+    /* 폰트는 살짝만 확대 */
+    font-weight: bold;
+    margin-bottom: 0.3vw;
+}
+
+.product-price {
+    color: #cacaca;
+    font-size: 0.6vw;
+}
+
+.products-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2% 0;
+    border-top: 1px solid #333;
+}
+
+.login-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 90%;
+}
+
+.login-msg {
+    color: #fff;
+    font-size: 0.8vw;
+    margin-bottom: 1.5vw;
+    word-break: keep-all;
+}
+
+#username-input {
+    width: 80%;
+    padding: 0.5vw;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #fff;
+    color: #fff;
+    font-family: 'Pretendard', sans-serif;
+    font-size: 0.7vw;
+    outline: none;
+    text-align: center;
+    margin-bottom: 1.5vw;
+}
+
+.i-btn {
+    background: transparent;
+    border: 1px solid #fff;
+    color: #fff;
+    padding: 0.3vw 1.5vw;
+    font-size: 0.6vw;
+    cursor: pointer;
+    font-family: 'Pretendard', sans-serif;
+    transition: all 0.3s;
+    width: fit-content;
+}
+
+.i-btn:hover {
+    background: #fff;
+    color: #000;
+}
+
+@keyframes blink {
+    50% {
+        border-color: transparent;
+    }
+}
+
+/* 옥션 룸 스타일 */
+#imac-auction-room {
+    background: #000;
+    /* 블랙 배경 */
+    color: #fff;
+    /* 화이트 텍스트 */
+    font-family: 'Pretendard', sans-serif;
+    padding: 0;
+}
+
+.auction-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1% 2%;
+    border-bottom: 2px solid #333;
+    /* 경계선 색상 조정 */
+    font-weight: bold;
+    font-size: 0.8vw;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 1.5vw;
+    cursor: pointer;
+    line-height: 1;
+    color: #fff;
+}
+
+.auction-body {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+}
+
+.auction-left {
+    flex: 1.2;
+    padding: 2%;
+    border-right: 1px solid #333;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5vw;
+    /* 간격 대폭 축소 */
+}
+
+.item-image-container {
+    background: #111;
+    padding: 1%;
+    border-radius: 4px;
+}
+
+.item-label {
+    font-size: 0.7vw;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 0.5vw;
+    color: #888;
+}
+
+.item-3d-placeholder {
+    height: 12vw;
+    background: #222;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2vw;
+    font-weight: bold;
+    color: #444;
+}
+
+.item-details h2 {
+    font-size: 1.2vw;
+    margin-bottom: 0.1vw;
+    /* 마진 대폭 축소 */
+}
+
+.item-details p {
+    font-size: 1vw;
+    font-weight: bold;
+}
+
+.artifact-analysis h3 {
+    font-size: 0.7vw;
+    font-weight: bold;
+    margin-bottom: 0.5vw;
+}
+
+.artifact-analysis p {
+    font-size: 0.6vw;
+    color: #aaa;
+    line-height: 1.4;
+}
+
+/* 우측 섹션 */
+.auction-right {
+    flex: 1;
+    background: #050505;
+    display: flex;
+    flex-direction: column;
+}
+
+.bidding-tabs {
+    display: flex;
+    align-items: flex-end;
+    padding: 0 5%;
+    border-bottom: 1px solid #333;
+    height: 3vw;
+}
+
+.tab {
+    font-size: 0.8vw;
+    font-weight: bold;
+    padding-bottom: 0.5vw;
+    border-bottom: 3px solid #fff;
+}
+
+.tab-spacer {
+    flex: 1;
+}
+
+.tab-extra {
+    font-size: 0.6vw;
+    padding-bottom: 0.5vw;
+    color: #666;
+}
+
+.bidding-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 2% 5%;
+    font-size: 0.6vw;
+    color: #999;
+}
+
+.bidding-list {
+    flex: 1;
+    padding: 0 5%;
+    overflow-y: auto;
+}
+
+.bidding-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 1vw 0;
+    border-bottom: 1px solid #222;
+    font-size: 1vw;
+    font-weight: bold;
+}
+
+.bidding-item.sub {
+    font-size: 0.8vw;
+    color: #666;
+    font-weight: normal;
+}
+
+.bid-price.sub {
+    color: #444;
+}
+
+/* 푸터 */
+.auction-footer {
+    display: flex;
+    border-top: 2px solid #333;
+    height: 3.5vw;
+}
+
+.action-btn {
+    flex: 1;
+    border: none;
+    font-size: 0.8vw;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.action-btn.skip {
+    background: #111;
+    color: #fff;
+    border-right: 1px solid #333;
+}
+
+.action-btn.bid {
+    background: #fff;
+    color: #000;
+}
+
+.action-btn:hover {
+    opacity: 0.8;
+}
+
+/* 비딩 게임 스타일 */
+#imac-bidding-game {
+    background: #000;
+    color: #fff;
+    font-family: 'Pretendard', sans-serif;
+    padding: 0;
+    display: none;
+    flex-direction: column;
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+#imac-bidding-game.active {
+    display: flex;
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 2% 3%;
+    font-size: 0.8vw;
+    font-family: monospace;
+    color: #888;
+}
+
+.game-info-right-nav {
+    display: flex;
+    align-items: center;
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    color: #fff;
+    /* 하얀색으로 변경 */
+    cursor: pointer;
+    font-size: 1.5vw;
+    /* 크기 확대 */
+    font-weight: bold;
+    /* 두껍게 */
+    padding: 0;
+    vertical-align: middle;
+    transition: opacity 0.3s;
+}
+
+.back-btn:hover {
+    opacity: 0.7;
+}
+
+.game-timer {
+    color: #fff;
+    font-size: 1.1vw;
+    font-weight: bold;
+}
+
+.game-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    /* 기존 center에서 변경하여 위로 밀착 */
+    gap: 0.5vw;
+    /* 간격 대폭 축소 */
+    padding: 1% 0;
+}
+
+.game-item-view {
+    width: 25%;
+    /* 크기 약간 축소 */
+    height: 10vw;
+    /* 높이 축소 */
+    background: #111;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+#game-3d-viewer {
+    width: 100%;
+    height: 100%;
+}
+
+.game-item-info {
+    text-align: center;
+}
+
+#game-item-name {
+    font-size: 1.2vw;
+    margin-bottom: 0.1vw;
+    font-weight: bold;
+}
+
+#game-item-desc {
+    font-size: 0.7vw;
+    color: #888;
+    max-width: 80%;
+    margin: 0 auto;
+}
+
+.game-interaction {
+    width: 85%;
+    text-align: center;
+    margin-top: 0.2vw;
+    /* 마진 축소 */
+}
+
+.game-question {
+    font-size: 0.8vw;
+    /* 폰트 약간 축소 */
+    margin-bottom: 0.5vw;
+    font-weight: bold;
+}
+
+.slider-container {
+    width: 100%;
+    position: relative;
+    margin-bottom: 0.5vw;
+}
+
+.price-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 4px;
+    background: #333;
+    outline: none;
+    cursor: pointer;
+}
+
+.price-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 12px;
+    height: 24px;
+    background: #fff;
+    cursor: pointer;
+}
+
+.slider-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.6vw;
+    color: #555;
+    margin-top: 0.5vw;
+}
+
+.current-value-display {
+    font-size: 0.8vw;
+    margin: 0.5vw 0;
+    font-family: monospace;
+    color: #aaa;
+}
+
+#game-current-value {
+    color: #fff;
+    font-weight: bold;
+}
+
+.game-footer {
+    display: flex;
+    justify-content: center;
+    gap: 1vw;
+    padding: 1% 0;
+    /* 패딩 축소 */
+}
+
+.game-btn {
+    padding: 0.5vw 2vw;
+    border: 1px solid #fff;
+    background: none;
+    color: #fff;
+    cursor: pointer;
+    font-size: 0.7vw;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.game-btn:hover {
+    background: #fff;
+    color: #000;
+}
+
+.game-btn.submit-btn {
+    background: #fff;
+    color: #000;
+}
+
+.game-btn.submit-btn:hover {
+    background: #ddd;
+}
+
+.result-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    z-index: 100;
+    text-align: center;
+}
+
+#result-status {
+    font-size: 2vw;
+    margin-bottom: 2vw;
+}
+
+#game-result-text {
+    font-size: 0.8vw;
+    color: #bbb;
+    line-height: 1.8;
+    margin-bottom: 2vw;
+}
+
+#game-result-text strong {
+    color: #fff;
+}
